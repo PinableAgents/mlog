@@ -73,7 +73,7 @@ jobs:
         run: bash scripts/quality_gate.sh "$RUNNER_TEMP/candidate-quality"
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.27.1'
+          go-version: '1.27.4'
           cache: true
       - name: Revalidate final candidate security
         run: bash scripts/security_gate.sh "$RUNNER_TEMP/candidate-security"

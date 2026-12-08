@@ -185,7 +185,7 @@ run_tests() {
     gate_dir=$(mktemp -d "${TMPDIR:-/tmp}/mlog-release.XXXXXX")
     log_info "质量检查证据: $gate_dir"
     GOTOOLCHAIN=go1.24.13 bash scripts/quality_gate.sh "$gate_dir/quality"
-    GOTOOLCHAIN=go1.27.1 bash scripts/security_gate.sh "$gate_dir/security"
+    GOTOOLCHAIN=go1.27.4 bash scripts/security_gate.sh "$gate_dir/security"
     RELEASE_VALIDATED_SHA=$(git rev-parse HEAD)
     test "$(cat "$gate_dir/quality/validated-sha.txt")" = "$RELEASE_VALIDATED_SHA"
     test "$(cat "$gate_dir/security/validated-sha.txt")" = "$RELEASE_VALIDATED_SHA"
